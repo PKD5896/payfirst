@@ -13,10 +13,12 @@
     "loadtest": "tsx --env-file=.env.local scripts/load-test.ts",
     "test:e2e": "next build && playwright test",
     "simulate": "tsx --env-file=.env.local scripts/simulate.ts",
-    "experiment": "tsx --env-file=.env.local scripts/experiment.ts"
+    "experiment": "tsx --env-file=.env.local scripts/experiment.ts",
+    "agent": "tsx --env-file=.env.local scripts/agent/index.ts"
   },
   "dependencies": {
     "@flagsmith/nodejs": "^9.5.0",
+    "@google/genai": "^3.6.1",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

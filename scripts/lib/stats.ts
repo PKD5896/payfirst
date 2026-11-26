@@ -81,3 +81,46 @@ export function chiSquareTest(observed: readonly number[], expectedShares: reado
   const df = observed.length - 1;
   return { statistic, df, pValue: chiSquarePValue(statistic, df) };
 }
+
+// Gaussian via Box–Muller, for the gamma sampler below.
+function normal(rand: () => number): number {
+  let u = 0;
+  while (u === 0) u = rand();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
+}
+
+/** Gamma(shape, 1) sample (Marsaglia–Tsang). */
+export function gammaSample(shape: number, rand: () => number): number {
+  if (shape < 1) return gammaSample(shape + 1, rand) * rand() ** (1 / shape);
+  const d = shape - 1 / 3;
+  const c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    let x: number;
+    let v: number;
+    do {
+      x = normal(rand);
+      v = 1 + c * x;
+    } while (v <= 0);
+    v = v ** 3;
+    const u = rand();
+    if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+  }
+}
+
+/** Beta(a, b) sample: the posterior of a conversion rate after a−1 successes and b−1 failures. */
+export function betaSample(a: number, b: number, rand: () => number): number {
+  const x = gammaSample(a, rand);
+  return x / (x + gammaSample(b, rand));
+}
+
+/** Small, fast, seedable PRNG (mulberry32) so simulation runs are reproducible. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ABANDON, TIERS, decide, expectedPrepaidRate, pickTier, seededRandom } from "./shopper-model";
+import { ABANDON, TIERS, decide, expectedPrepaidRate, pickTier } from "./shopper-model";
+import { seededRandom } from "./stats";
 
 describe("shopper model", () => {
   it("tier shares sum to 1", () => {

@@ -51,3 +51,29 @@ describe("chiSquareTest", () => {
     expect(() => chiSquareTest([1, 2], [1])).toThrow(RangeError);
   });
 });
+
+describe("betaSample", () => {
+  it("has the right mean and stays within [0, 1]", async () => {
+    const { betaSample } = await import("./stats");
+    const { seededRandom } = await import("./stats");
+    const rand = seededRandom(3);
+    let sum = 0;
+    const n = 20_000;
+    for (let i = 0; i < n; i++) {
+      const x = betaSample(311, 722, rand); // 310 conversions out of 1,031
+      expect(x).toBeGreaterThan(0);
+      expect(x).toBeLessThan(1);
+      sum += x;
+    }
+    expect(sum / n).toBeCloseTo(311 / 1033, 3);
+  });
+
+  it("handles small shapes", async () => {
+    const { betaSample } = await import("./stats");
+    const { seededRandom } = await import("./stats");
+    const rand = seededRandom(4);
+    let sum = 0;
+    for (let i = 0; i < 20_000; i++) sum += betaSample(0.5, 0.5, rand);
+    expect(sum / 20_000).toBeCloseTo(0.5, 1);
+  });
+});

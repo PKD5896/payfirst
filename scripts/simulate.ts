@@ -15,7 +15,8 @@ import { parseArgs } from "node:util";
 import { Flagsmith } from "@flagsmith/nodejs";
 import { PRODUCTS } from "../src/lib/catalog";
 import { toVariant, VARIANTS, type Variant } from "../src/lib/nudges";
-import { decide, expectedPrepaidRate, seededRandom } from "./lib/shopper-model";
+import { decide, expectedPrepaidRate } from "./lib/shopper-model";
+import { seededRandom } from "./lib/stats";
 
 const { values: args } = parseArgs({
   options: {
