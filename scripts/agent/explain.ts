@@ -110,7 +110,14 @@ export function validateGemini(raw: string | undefined, facts: Facts): { en: str
 }
 
 /** Newest first; the next model is tried when one is busy or unavailable. */
-export const DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"];
+export const DEFAULT_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+];
 
 function shortError(err: unknown): string {
   const msg = err instanceof Error ? err.message : String(err);

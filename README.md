@@ -123,7 +123,7 @@ The agent only recommends a full rollout at ≥ 80% chance of profit. In the dem
 3. **Runs safety checks**: enough data, a healthy traffic split (sample-ratio test), a clear winner (≥ 95%), guardrails held. It never offers to ship anything that fails a check.
 4. **Prices it in rupees**: fewer returns + margin on extra orders − the cost of the offer itself, with a chance of profit and a break-even cost. Assumptions are sourced and overridable (`--margin`, `--visits-per-day`, `--rto-cod`, `--rto-cost`).
 5. **Recommends** ship / keep running / don't ship. Deterministic code makes this decision.
-6. **Explains** it in English and Hindi with the Gemini free tier. Gemini only gets the computed numbers, is told not to invent any, and its answer is rejected unless it is valid Devanagari Hindi that quotes real results. If a model is busy it tries the next (`gemini-3.8-flash` → `3.5-flash` → `2.5-flash`), then falls back to built-in templates.
+6. **Explains** it in English and Hindi with the Gemini free tier. Gemini only gets the computed numbers, is told not to invent any, and its answer is rejected unless it is valid Devanagari Hindi that quotes real results. If a model is busy it tries the next (`gemini-3.8-flash` → `3.7-flash` → `3.6-flash` → `3.5-flash` → `3.5-flash-lite` → `3.1-flash-lite`), then falls back to built-in templates.
 7. **Waits for a human.** Nothing changes until a person types `ship` (roll the winner out to 100% and end the experiment) or `control`. `--dry-run` shows the exact API call instead.
 
 ---
