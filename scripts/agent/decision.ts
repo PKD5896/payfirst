@@ -54,6 +54,20 @@ export function recommend(analysis: Analysis, impacts: Impact[]): Recommendation
     };
   }
 
+  const deadweight =
+    "Most of the cost goes to shoppers who would have paid by UPI anyway. Next: test it only where COD is most common (e.g. Tier-3 cities).";
+  if (impact.netPerMonth > 0) {
+    return {
+      action: "dont_ship",
+      variant: analysis.winner,
+      headline: `${cap(label(analysis.winner))} wins on prepaid orders and looks profitable, but not certain enough for a full rollout.`,
+      reasons: [
+        `Net effect: ${money}; a full rollout needs at least ${pct(MIN_PROFIT_PROBABILITY)}.`,
+        `It stays profitable while the incentive costs under ${rupees(impact.breakEvenIncentive)} per prepaid order (it costs ${rupees(impact.incentive)}).`,
+        deadweight,
+      ],
+    };
+  }
   return {
     action: "dont_ship",
     variant: analysis.winner,
@@ -61,7 +75,7 @@ export function recommend(analysis: Analysis, impacts: Impact[]): Recommendation
     reasons: [
       `Net effect: ${money}.`,
       `It breaks even only if the incentive costs at most ${rupees(impact.breakEvenIncentive)} per prepaid order (it costs ${rupees(impact.incentive)}).`,
-      "Most of the cost goes to shoppers who would have paid by UPI anyway. Next: test it only where COD is most common (e.g. Tier-3 cities).",
+      deadweight,
     ],
   };
 }

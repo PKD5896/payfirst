@@ -58,7 +58,10 @@ export function templateExplanation(analysis: Analysis, impacts: Impact[], rec: 
     const gain = imp.netPerMonth >= 0;
     en.push(
       `Counting fewer returns, extra orders and the cost of the offer itself, it would ${gain ? "add" : "cost"} about ${inr(imp.netPerMonth)} a month ` +
-        `(chance of profit ${pct(imp.probProfit)}). It breaks even only if the offer costs at most ${inr(imp.breakEvenIncentive)} per UPI order.`,
+        `(chance of profit ${pct(imp.probProfit)}). ` +
+        (gain
+          ? `It stays profitable while the offer costs under ${inr(imp.breakEvenIncentive)} per UPI order.`
+          : `It breaks even only if the offer costs at most ${inr(imp.breakEvenIncentive)} per UPI order.`),
     );
     hi.push(
       `कम रिटर्न, ज़्यादा ऑर्डर और ऑफ़र की अपनी लागत जोड़कर, इससे हर महीने लगभग ${inr(imp.netPerMonth)} का ${gain ? "फ़ायदा" : "नुक़सान"} होगा ` +
@@ -146,7 +149,7 @@ export async function explain(
         config: {
           systemInstruction: SYSTEM,
           responseMimeType: "application/json",
-          abortSignal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
+          abortSignal: AbortSignal.timeout(opts.timeoutMs ?? 8_000),
         },
       });
       const ok = validateGemini(response.text, facts);
