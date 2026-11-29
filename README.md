@@ -6,7 +6,7 @@ PayFirst is a small ethnic-wear store that runs one well-designed A/B test with 
 
 Built for the [WeMakeDevs × Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith), **Track 01: Test Something Real**.
 
-🎬 **Demo video:** [youtu.be/QfL7bhw43RU](https://youtu.be/QfL7bhw43RU)
+🎬 **Demo video (under 3 min):** [youtu.be/Er4CW0pQ4jw](https://youtu.be/Er4CW0pQ4jw)
 
 ---
 
