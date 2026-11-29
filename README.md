@@ -6,7 +6,7 @@ PayFirst is a small ethnic-wear store that runs one well-designed A/B test with 
 
 Built for the [WeMakeDevs × Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith), **Track 01: Test Something Real**.
 
-🎬 **Demo video:** _link added on submission_
+🎬 **Demo video:** [youtu.be/QfL7bhw43RU](https://youtu.be/QfL7bhw43RU)
 
 ---
 
@@ -15,6 +15,7 @@ Built for the [WeMakeDevs × Flagsmith Experimentation Hackathon](https://www.we
 - **Hypothesis:** ₹25 off for paying by UPI raises prepaid orders by at least 15%. **Not supported** (+6.5%, only an 82% chance it beats the control).
 - **Winner:** **free delivery on UPI**: 36.1% of shoppers paid upfront vs 30.1% with a neutral checkout (**+20%, 99.6% chance it beats the control**), with no drop in total orders.
 - **The catch:** free delivery is also given to shoppers who would have paid by UPI anyway. At a 25% margin it roughly breaks even (−₹10,754/month at 2,000 checkout visits a day; it pays for itself only if waiving delivery costs ≤ ₹39.50, and it costs ₹40). The agent flags this; the merchant decides with their real margin.
+- **Shipped:** at a 30% margin (+₹1,40,941/month, 66% chance of profit) the merchant typed `ship`. On 29 Nov 2026 the agent completed the experiment with free delivery rolled out to **100% of shoppers through the same `checkout_nudge` flag**.
 
 > Traffic is simulated, which the hackathon allows. The shopper behaviour is a stated model (see [Honest notes](#honest-notes)), so the numbers show the method working end to end, not a real-world finding.
 
@@ -110,7 +111,11 @@ The verdict depends mostly on the merchant's margin, because free delivery also 
 | 30% | +₹1,40,941 | 66% |
 | 35% | +₹2,92,637 | 77% |
 
-The agent only recommends a full rollout at ≥ 80% chance of profit. In the demo, the merchant re-runs it with their own margin and decides to ship.
+The agent only recommends a full rollout at ≥ 80% chance of profit. In the demo, the merchant re-runs it with their own margin (30%), accepts the risk and types `ship`.
+
+### Shipped
+
+On 29 Nov 2026 the agent called Flagsmith's complete endpoint with the winner: experiment 536 is **completed** with rollout decision **free_delivery**, and the `checkout_nudge` flag now serves free delivery to 100% of shoppers (`SPLIT; weight=100`). Every new shopper sees free delivery on UPI.
 
 ---
 
